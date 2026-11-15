@@ -1294,7 +1294,7 @@ function permissionsForRole(role){
 // the Clarity Journal tabs that can be switched off per account (Dashboard and Settings always stay)
 const APP_TABS = [
   ['analytics', 'Trade Analytics'], ['journal', 'Trade Journal'], ['notes', 'Notes'], ['expenses', 'Expense Tracker'], ['payouts', 'Payouts'],
-  ['consistency', 'Consistency Calculator'], ['tax', 'Tax Calculator'], ['econ', 'Economic Calendar'], ['checklist', 'Checklist'],
+  ['consistency', 'Consistency Calculator'], ['tax', 'Tax Calculator'], ['econ', 'Economic Calendar'], ['earnings', 'Earnings'], ['checklist', 'Checklist'],
 ];
 // extra delete rights an admin can hand out (journal pages and Expense Tracker entries are deletable by everyone already)
 const DEL_PERMS = [['payouts', 'Delete payouts'], ['trades', 'Delete trades']];

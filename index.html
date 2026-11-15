@@ -580,6 +580,50 @@
   }
   .econ-day-group{margin-bottom:18px;}
   .econ-day-group:last-child{margin-bottom:0;}
+
+  /* ---------- earnings (shares the Economic Calendar's week switcher and rows) ---------- */
+  .er-add{display:flex;gap:8px;max-width:440px;}
+  .er-add input{flex:1;min-width:0;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);
+    font:600 14px 'JetBrains Mono',monospace;text-transform:uppercase;}
+  .er-add input::placeholder{text-transform:none;font:400 13.5px 'Inter',sans-serif;color:var(--ink-faint);}
+  html.glossy .er-add input{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);}
+  .er-add-msg{font-size:12px;color:var(--red);min-height:16px;margin:6px 0 8px;}
+  .er-watch{display:grid;gap:8px;}
+  .er-watch-row{display:grid;grid-template-columns:72px minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1fr) auto;
+    grid-template-areas:"sym name next est x";gap:12px;align-items:center;padding:11px 12px;border-radius:10px;
+    background:var(--panel-2);border:1px solid var(--line-soft);font-size:13px;}
+  html.glossy .er-watch-row{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));border-color:rgba(255,255,255,.08);}
+  .er-watch-row.soon{border-color:rgba(227,177,59,.5);}
+  .er-watch-row .sym{grid-area:sym;} .er-wname{grid-area:name;} .er-wnext{grid-area:next;} .er-west{grid-area:est;} .er-x{grid-area:x;}
+  .er-wname{color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .er-west{font-size:12px;color:var(--ink-faint);}
+  .er-west b{color:var(--ink-soft);font-family:'JetBrains Mono',monospace;}
+  .er-soon{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(227,177,59,.14);color:#F4D78A;}
+  .er-dim{color:var(--ink-faint);}
+  .er-x{width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:none;color:var(--ink-faint);cursor:pointer;padding:0;}
+  .er-x:hover{color:var(--red);border-color:var(--red);}
+  .er-row .sym{width:64px;flex-shrink:0;}
+  .er-time{display:inline-flex;align-items:center;gap:5px;width:122px;flex-shrink:0;font-size:12px;color:var(--ink-soft);}
+  .er-time svg{width:14px;height:14px;flex-shrink:0;}
+  .er-time.pre svg{color:#FFC24D;} .er-time.post svg{color:#A99CFF;}
+  .er-name{flex:1;min-width:110px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .er-cap{font:12px 'JetBrains Mono',monospace;color:var(--ink-faint);width:62px;text-align:right;flex-shrink:0;}
+  .er-fig{font-size:12.5px;color:var(--ink-soft);min-width:160px;text-align:right;}
+  .er-fig b{color:var(--ink);font-family:'JetBrains Mono',monospace;}
+  .er-fig em{font-style:normal;font-weight:700;margin-left:4px;}
+  .er-star{width:30px;height:30px;flex-shrink:0;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink-faint);
+    font-size:15px;line-height:1;cursor:pointer;padding:0;}
+  .er-star:hover{color:#e3b13b;}
+  .er-star[aria-pressed="true"]{color:#e3b13b;border-color:rgba(227,177,59,.5);background:rgba(227,177,59,.1);}
+  .er-row.watched{border-color:rgba(227,177,59,.5);}
+  .econ-day .er-n{order:-2;height:12px;font:700 10px 'Inter',sans-serif;color:#e3b13b;}
+  .er-more{margin:2px 0 0 2px;font-size:12.5px;}
+  @media (max-width:700px){
+    .er-watch-row{grid-template-columns:62px minmax(0,1fr) auto;grid-template-areas:"sym next x" "sym est x";row-gap:3px;}
+    .er-wname{display:none;}
+    .er-time{width:auto;}
+    .er-fig{min-width:0;text-align:left;}
+  }
   .econ-day-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);margin:0 0 8px;padding-left:2px;}
   .econ-day-label.today{color:var(--green);}
   .econ-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line-soft);margin-bottom:6px;flex-wrap:wrap;}
@@ -1160,6 +1204,10 @@
     <div class="nav-item" data-view="econ">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9H21"/><path d="M8 2V6"/><path d="M16 2V6"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>
       <span class="nav-label">Economic Calendar</span>
+    </div>
+    <div class="nav-item" data-view="earnings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><path d="M15 8h4v4"/></svg>
+      <span class="nav-label">Earnings</span>
     </div>
     <div class="nav-item" data-view="checklist">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
@@ -1845,6 +1893,49 @@
           </div>
         </div>
         <div id="econList"></div>
+      </div>
+    </div>
+
+    <!-- EARNINGS VIEW: when the stocks you follow report, and each week's earnings calendar (Nasdaq's public data) -->
+    <div class="view" id="view-earnings">
+      <div class="card" style="margin-bottom:18px;">
+        <h2 class="sec-title" style="font-size:14.5px;margin:0;">Your watchlist</h2>
+        <p class="cap" style="margin:2px 0 14px;">The stocks you follow and when they report next.</p>
+        <form class="er-add" id="erAddForm">
+          <input type="text" id="erAddInput" maxlength="60" placeholder="Add tickers, e.g. NVDA, AAPL" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tickers to add">
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+        <p class="er-add-msg" id="erAddMsg" role="status"></p>
+        <div class="er-watch" id="erWatch"></div>
+      </div>
+      <div class="card">
+        <h2 class="sec-title" style="font-size:14.5px;margin:0;">Earnings calendar</h2>
+        <p class="cap" style="margin:2px 0 14px;">Who reports each day, before the open or after the close. EPS = earnings per share; est. = what analysts expect. Data: Nasdaq.</p>
+        <div class="econ-week">
+          <div class="econ-weekbar">
+            <button type="button" class="econ-wk-arrow" id="erPrev" aria-label="Previous week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="econ-wk-mid">
+              <span class="econ-wk-eyebrow" id="erWeekNum"></span>
+              <span class="econ-wk-range" id="erWeekLabel" aria-live="polite">—</span>
+              <button type="button" class="econ-wk-tag live" id="erWeekTag" disabled>This week</button>
+            </div>
+            <button type="button" class="econ-wk-arrow" id="erNext" aria-label="Next week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="econ-days" id="erDays" style="--days:5"></div>
+        </div>
+        <div class="toolbar" style="margin:0 0 14px;">
+          <div class="filters">
+            <div class="jp-filter" id="erSize" role="group" aria-label="Which companies">
+              <button type="button" data-size="big" class="on" aria-pressed="true">Big companies</button>
+              <button type="button" data-size="all" aria-pressed="false">All</button>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);cursor:pointer;">
+              <input type="checkbox" id="erWatchOnly" style="width:15px;height:15px;">
+              Watchlist only
+            </label>
+          </div>
+        </div>
+        <div id="erList"></div>
       </div>
     </div>
 
@@ -2737,6 +2828,214 @@
     const b = e.target.closest('[data-day]');
     const group = b && document.getElementById('econDay-' + b.dataset.day);
     if(group) group.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  /* ---------- earnings: your watchlist's next report dates, and each week's earnings calendar ----------
+     'earningsWatch' ["NVDA", ...] in the account. The data comes from the earnings-calendar Supabase function (Nasdaq's
+     public calendar, fetched server-side and cached there); each week and each stock's next date are kept here for the
+     session so switching weeks back and forth doesn't refetch. */
+  const ER_MAX_WATCH = 40;
+  const ER_BIG_CAP = 1e10;              // "Big companies": $10B and up
+  const ER_SYMBOL_RE = /^[A-Z][A-Z0-9.\-]{0,9}$/;
+  const ER_ICON_PRE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v2M4.2 6.2l1.4 1.4M2 13h2M20 13h2M18.4 6.2 17 7.6"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M3 21h18"/></svg>';
+  const ER_ICON_POST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  let erWatch = [];
+  let erWatchLoaded = false;
+  let erWeekOffset = 0;
+  let erSize = 'big';
+  const erWeeks = new Map();            // monday ISO -> { days } (or { error })
+  const erNext = new Map();             // symbol -> next | null
+  let erLoadSeq = 0;
+
+  const erMonday = (offset) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + offset * 7); return d; };
+  const erAddDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const erCapShort = (cap) => cap == null ? '' : cap >= 1e12 ? '$' + (cap / 1e12).toFixed(cap >= 1e13 ? 0 : 1) + 'T' : cap >= 1e9 ? '$' + Math.round(cap / 1e9) + 'B' : cap >= 1e6 ? '$' + Math.round(cap / 1e6) + 'M' : '';
+  const erEps = (n) => n == null ? '—' : (n < 0 ? '-' : '') + '$' + Math.abs(n).toFixed(2);
+  const erTimeHtml = (time) => time === 'pre' ? `<span class="er-time pre">${ER_ICON_PRE}Before open</span>`
+    : time === 'post' ? `<span class="er-time post">${ER_ICON_POST}After close</span>` : '<span class="er-time">Time not set</span>';
+  const erDayLabel = (iso) => parseISO(iso).toLocaleDateString(undefined, { weekday:'short', month:'short', day:'numeric' });
+
+  async function erCall(body){
+    const { data, error } = await sb.functions.invoke('earnings-calendar', { body });
+    if(error) throw new Error(error.message || 'request failed');
+    if(data && data.error) throw new Error(data.error);
+    return data || {};
+  }
+  async function loadEarningsWatch(){
+    const r = await loadKey('earningsWatch');
+    erWatch = (r.ok && Array.isArray(r.value) ? r.value : []).filter(s => typeof s === 'string' && ER_SYMBOL_RE.test(s)).slice(0, ER_MAX_WATCH);
+    erWatchLoaded = r.ok;
+  }
+  async function saveEarningsWatch(){ return saveKey('earningsWatch', erWatch); }
+
+  function renderEarnings(){
+    renderEarningsWatch();
+    renderEarningsWeek();
+    if(!erWatchLoaded) loadEarningsWatch().then(() => { renderEarningsWatch(); renderEarningsWeek(); });
+  }
+
+  // the watchlist: each stock's next date, soonest first; "Soon" within a week
+  function renderEarningsWatch(){
+    const box = $('erWatch');
+    if(!erWatch.length){
+      box.innerHTML = '<p class="jp-none" style="padding:14px 0;">No stocks yet. Add a ticker above, or press the star next to a company in the calendar.</p>';
+      return;
+    }
+    const today = localISO(new Date()), weekOut = localISO(erAddDays(new Date(), 7));
+    const missing = erWatch.filter(s => !erNext.has(s));
+    const rows = erWatch.map(s => ({ s, n: erNext.get(s) }))
+      .sort((a, b) => (a.n ? a.n.date : '9999') < (b.n ? b.n.date : '9999') ? -1 : 1);
+    box.innerHTML = rows.map(({ s, n }) => {
+      const soon = n && n.date >= today && n.date <= weekOut;
+      const when = !erNext.has(s) ? '<span class="er-dim">Checking…</span>'
+        : !n ? '<span class="er-dim">No date announced yet</span>'
+        : `<b>${erDayLabel(n.date)}</b>${n.date < today ? ' <span class="er-dim">(reported)</span>' : ''} ${erTimeHtml(n.time)}${soon ? '<span class="er-soon">Soon</span>' : ''}`;
+      const est = n && (n.est != null || n.lastYear != null) ? `${n.est != null ? `est. <b>${erEps(n.est)}</b>` : ''}${n.est != null && n.lastYear != null ? ' · ' : ''}${n.lastYear != null ? `last year <b>${erEps(n.lastYear)}</b>` : ''}` : '';
+      return `<div class="er-watch-row${soon ? ' soon' : ''}" data-sym="${esc(s)}">
+        <span class="sym">${esc(s)}</span><span class="er-wname">${esc(n ? n.name : '')}</span>
+        <span class="er-wnext">${when}</span><span class="er-west">${est}</span>
+        <button type="button" class="er-x" data-remove="${esc(s)}" title="Remove ${esc(s)}" aria-label="Remove ${esc(s)} from your watchlist">✕</button>
+      </div>`;
+    }).join('');
+    if(missing.length) loadNextDates(missing);
+  }
+  async function loadNextDates(symbols){
+    symbols.forEach(s => erNext.set(s, undefined)); // marks them as being fetched, so a re-render doesn't ask twice
+    try{
+      const { next } = await erCall({ symbols });
+      symbols.forEach(s => erNext.set(s, next && next[s] ? next[s] : null));
+    }catch(e){
+      console.warn('earnings dates failed', e);
+      symbols.forEach(s => erNext.delete(s));
+      $('erAddMsg').textContent = "Couldn't load report dates right now. They'll be tried again when you come back.";
+    }
+    if(currentView === 'earnings') renderEarningsWatch();
+  }
+  async function addToWatch(raw){
+    const want = [...new Set(String(raw || '').toUpperCase().split(/[\s,;]+/).map(s => s.trim()).filter(Boolean))];
+    const bad = want.filter(s => !ER_SYMBOL_RE.test(s));
+    const ok = want.filter(s => ER_SYMBOL_RE.test(s) && !erWatch.includes(s));
+    const room = ER_MAX_WATCH - erWatch.length;
+    const msg = $('erAddMsg');
+    msg.textContent = bad.length ? `Not a ticker: ${bad.join(', ')}` : ok.length > room ? `Your watchlist holds ${ER_MAX_WATCH} stocks.` : '';
+    if(!ok.length) return;
+    erWatch.push(...ok.slice(0, Math.max(0, room)));
+    renderEarningsWatch();
+    renderEarningsWeek();
+    if(!await saveEarningsWatch()) msg.textContent = "Added here, but it couldn't be saved. Check your connection.";
+  }
+  async function removeFromWatch(sym){
+    erWatch = erWatch.filter(s => s !== sym);
+    renderEarningsWatch();
+    renderEarningsWeek();
+    await saveEarningsWatch();
+  }
+  $('erAddForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    if(!erWatchLoaded){ $('erAddMsg').textContent = 'Still loading your watchlist, try again in a moment.'; return; }
+    addToWatch($('erAddInput').value);
+    $('erAddInput').value = '';
+  });
+  $('erWatch').addEventListener('click', (e)=>{
+    const b = e.target.closest('[data-remove]');
+    if(b) removeFromWatch(b.dataset.remove);
+  });
+
+  // the week: switcher, day strip (count of big reports per day) and the list grouped by day
+  function renderEarningsWeek(){
+    const monday = erMonday(erWeekOffset), friday = erAddDays(monday, 4), key = localISO(monday);
+    $('erWeekNum').textContent = 'Week ' + isoWeek(monday);
+    $('erWeekLabel').textContent = econWeekLabel(monday, friday);
+    const tag = $('erWeekTag');
+    tag.disabled = erWeekOffset === 0;
+    tag.classList.toggle('live', erWeekOffset === 0);
+    tag.textContent = erWeekOffset === 0 ? 'This week' : 'Back to this week';
+    const week = erWeeks.get(key);
+    const days = [0, 1, 2, 3, 4].map(i => localISO(erAddDays(monday, i)));
+    const today = localISO(new Date());
+    const shownFor = (day) => week && week.days ? filterReports(week.days[day] || []) : null;
+    $('erDays').innerHTML = days.map(day => {
+      const d = parseISO(day), list = shownFor(day);
+      const n = list ? list.length : 0;
+      return `<button type="button" class="econ-day${day === today ? ' today' : day < today ? ' past' : ''}" data-day="${day}"
+        aria-label="${esc(d.toLocaleDateString(undefined, {weekday:'long', month:'short', day:'numeric'}))}${n ? `, ${n} report${n !== 1 ? 's' : ''}` : ''}"${day === today ? ' aria-current="date"' : ''}>
+        <small>${esc(d.toLocaleDateString(undefined, {weekday:'short'}))}</small><b>${d.getDate()}</b><span class="er-n" aria-hidden="true">${n || ''}</span></button>`;
+    }).join('');
+    const box = $('erList');
+    if(!week){
+      box.innerHTML = '<p class="jp-none">Loading…</p>';
+      loadEarningsWeek(key);
+      return;
+    }
+    if(week.error){
+      box.innerHTML = `<p class="jp-none">${esc(week.error)} <button type="button" class="link-btn" id="erRetry">Try again</button></p>`;
+      $('erRetry').onclick = () => { erWeeks.delete(key); renderEarningsWeek(); };
+      return;
+    }
+    const watch = new Set(erWatch);
+    let any = false;
+    box.innerHTML = days.map(day => {
+      const list = shownFor(day);
+      if(!list.length) return '';
+      any = true;
+      const label = parseISO(day).toLocaleDateString(undefined, {weekday:'long', month:'short', day:'numeric'}) + (day === today ? ' · Today' : '');
+      return `<div class="econ-day-group" id="erDay-${day}"><div class="econ-day-label${day === today ? ' today' : ''}">${esc(label)}</div>
+        ${list.map(r => erRowHtml(r, watch.has(r.symbol))).join('')}</div>`;
+    }).join('');
+    if(!any){
+      box.innerHTML = `<p class="jp-none">${$('erWatchOnly').checked ? 'None of your stocks report this week.' : erSize === 'big' ? 'No big companies report this week. Switch to All to see everyone.' : 'No reports found for this week.'}</p>`;
+    }
+  }
+  // which reports show: big companies or all, optionally only your watchlist; biggest first, then by time of day
+  function filterReports(list){
+    const watch = new Set(erWatch), only = $('erWatchOnly').checked;
+    const order = { pre: 0, '': 1, post: 2 };
+    return list.filter(r => (only ? watch.has(r.symbol) : (erSize === 'all' || (r.cap || 0) >= ER_BIG_CAP || watch.has(r.symbol))))
+      .sort((a, b) => order[a.time] - order[b.time] || (b.cap || 0) - (a.cap || 0));
+  }
+  function erRowHtml(r, watched){
+    const reported = r.eps != null;
+    const figures = reported
+      ? `EPS <b>${erEps(r.eps)}</b> vs est. <b>${erEps(r.est)}</b>${r.surprise != null ? `<em class="${r.surprise >= 0 ? 'pnl-pos' : 'pnl-neg'}">${r.surprise >= 0 ? '+' : ''}${r.surprise.toFixed(1)}%</em>` : ''}`
+      : r.est != null ? `est. <b>${erEps(r.est)}</b>${r.lastYear != null ? ` · last year <b>${erEps(r.lastYear)}</b>` : ''}` : (r.lastYear != null ? `last year <b>${erEps(r.lastYear)}</b>` : '');
+    return `<div class="econ-row er-row${watched ? ' watched' : ''}">
+      ${erTimeHtml(r.time)}<span class="sym">${esc(r.symbol)}</span><span class="er-name" title="${esc(r.name)}">${esc(r.name)}</span>
+      <span class="er-cap">${erCapShort(r.cap)}</span><span class="er-fig">${figures}</span>
+      <button type="button" class="er-star" data-star="${esc(r.symbol)}" aria-pressed="${watched}" title="${watched ? 'Remove from' : 'Add to'} your watchlist" aria-label="${watched ? 'Remove ' + esc(r.symbol) + ' from' : 'Add ' + esc(r.symbol) + ' to'} your watchlist">${watched ? '★' : '☆'}</button>
+    </div>`;
+  }
+  async function loadEarningsWeek(key){
+    const seq = ++erLoadSeq;
+    try{
+      const data = await erCall({ week: key });
+      erWeeks.set(key, { days: data.days || {} });
+    }catch(e){
+      console.warn('earnings week failed', e);
+      erWeeks.set(key, { error: /sign in/i.test(e.message) ? 'Sign in again to load earnings.' : "Couldn't load the earnings calendar right now." });
+      setTimeout(() => { const w = erWeeks.get(key); if(w && w.error) erWeeks.delete(key); }, 60000); // try afresh next time
+    }
+    if(seq === erLoadSeq && currentView === 'earnings') renderEarningsWeek();
+  }
+  $('erPrev').onclick = () => { erWeekOffset = Math.max(-52, erWeekOffset - 1); renderEarningsWeek(); };
+  $('erNext').onclick = () => { erWeekOffset = Math.min(52, erWeekOffset + 1); renderEarningsWeek(); };
+  $('erWeekTag').onclick = () => { erWeekOffset = 0; renderEarningsWeek(); };
+  $('erSize').addEventListener('click', (e)=>{
+    const b = e.target.closest('button[data-size]');
+    if(!b) return;
+    erSize = b.dataset.size;
+    $('erSize').querySelectorAll('button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+    renderEarningsWeek();
+  });
+  $('erWatchOnly').onchange = renderEarningsWeek;
+  $('erDays').addEventListener('click', (e)=>{
+    const b = e.target.closest('[data-day]');
+    const group = b && document.getElementById('erDay-' + b.dataset.day);
+    if(group) group.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  $('erList').addEventListener('click', (e)=>{
+    const b = e.target.closest('[data-star]');
+    if(!b || !erWatchLoaded) return;
+    if(erWatch.includes(b.dataset.star)) removeFromWatch(b.dataset.star); else addToWatch(b.dataset.star);
   });
 
   $('econPrev').onclick = () => { econWeekOffset--; renderEconCalendar(false); };
@@ -5964,6 +6263,7 @@
     consistency:{title:'Consistency Calculator'},
     tax:{title:'Tax Calculator'},
     econ:{title:'Economic Calendar'},
+    earnings:{title:'Earnings'},
     settings:{title:'Settings'},
     support:{title:'Support'},
     checklist:{title:'Checklist'},  };
@@ -6033,6 +6333,7 @@
     if(v==='support') renderSupport();
     if(v==='checklist') renderChecklist();
     if(v==='econ') renderEconCalendar(false);
+    if(v==='earnings') renderEarnings();
   }
   document.querySelectorAll('.nav-item').forEach(item=>{
     if(!item.dataset.view) return;
