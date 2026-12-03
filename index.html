@@ -124,7 +124,56 @@
   .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;}
   .topbar h1{font-size:21px;margin:0;letter-spacing:-.01em;}
   .topbar p{margin:2px 0 0;color:var(--ink-soft);font-size:12.5px;}
-  .add-trade-btn{padding:8px 14px;margin-right:22px;white-space:nowrap;} /* lines up with the cards' right edge */
+  .add-trade-btn{padding:8px 14px;white-space:nowrap;}
+  .topbar-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .topbar-actions{display:flex;align-items:center;gap:10px;margin-right:22px;} /* lines up with the cards' right edge */
+  /* account switch beside Add trade (Default / Live) and the LIVE tag by the page title when Live is showing */
+  .acct-switch{position:relative;}
+  .acct-switch[hidden], .live-chip[hidden]{display:none;}
+  .acct-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 11px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);
+    color:var(--ink);font:700 13px 'Inter',sans-serif;cursor:pointer;white-space:nowrap;}
+  .acct-btn-icon{display:inline-flex;align-items:center;}
+  .acct-btn svg{width:15px;height:15px;color:var(--ink-soft);flex-shrink:0;}
+  .acct-btn .acct-chev{width:13px;height:13px;}
+  .acct-btn.live{border-color:rgba(0,217,163,.55);background:var(--green-soft);box-shadow:0 0 18px -6px rgba(0,217,163,.55);}
+  html.glossy .acct-btn{background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.02));border-color:rgba(255,255,255,.14);box-shadow:0 1px 0 rgba(255,255,255,.10) inset;}
+  html.glossy .acct-btn.live{background:linear-gradient(180deg, rgba(0,217,163,.2), rgba(0,217,163,.06));border-color:rgba(0,217,163,.55);
+    box-shadow:0 0 18px -6px rgba(0,217,163,.6), 0 1px 0 rgba(255,255,255,.12) inset;}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex-shrink:0;display:inline-block;}
+  .live-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid rgba(0,217,163,.35);background:var(--green-soft);
+    color:#3BE3B6;font:700 11px 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;}
+  .acct-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:45;width:280px;padding:6px;border-radius:12px;background:var(--panel-2);
+    border:1px solid var(--line);box-shadow:0 18px 40px -10px rgba(0,0,0,.7);}
+  .acct-menu[hidden]{display:none;}
+  html.glossy .acct-menu{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0) 30%), #0c1825;border-color:rgba(255,255,255,.14);}
+  .acct-menu-lbl{font-size:10.5px;font-weight:700;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;padding:7px 10px 4px;}
+  .acct-opt{display:grid;grid-template-columns:18px minmax(0,1fr) auto;column-gap:10px;align-items:center;width:100%;padding:9px 10px;border:0;border-radius:8px;
+    background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit;}
+  .acct-opt:hover, .acct-opt:focus-visible{background:rgba(255,255,255,.06);outline:none;}
+  .acct-opt .acct-tick{color:#e3b13b;font-weight:800;text-align:center;}
+  .acct-opt b{display:inline-flex;align-items:center;gap:7px;min-width:0;font-size:13.5px;}
+  .acct-opt b span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .acct-opt .acct-count{font-size:11.5px;color:var(--ink-faint);white-space:nowrap;}
+  .acct-opt small{grid-column:2 / 4;font-size:11.5px;color:var(--ink-faint);}
+  .acct-menu hr{border:0;border-top:1px solid var(--line-soft);margin:6px 4px;}
+  .acct-rename{display:block;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--ink-soft);font:500 12.5px 'Inter',sans-serif;
+    text-align:left;cursor:pointer;}
+  .acct-rename:hover, .acct-rename:focus-visible{background:rgba(255,255,255,.06);color:var(--ink);outline:none;}
+  /* picking the account: Log a trade and Review (a two-button toggle), and the import question (two choices) */
+  .acct-row[hidden], #tradeSelectMove[hidden]{display:none;}
+  .dir-toggle button.active-acct-default{background:rgba(255,255,255,.07);border-color:var(--ink-faint);color:var(--ink);}
+  .dir-toggle button.active-acct-live{background:var(--green-soft);border-color:var(--green);color:var(--green);}
+  .acct-choice{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;margin-bottom:8px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--ink);text-align:left;cursor:pointer;font:inherit;}
+  .acct-choice b{display:block;font-size:13.5px;}
+  .acct-choice small{display:block;font-size:11.5px;color:var(--ink-faint);}
+  .acct-choice .rad{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink-faint);flex-shrink:0;}
+  .acct-choice[aria-checked="true"]{border-color:rgba(0,217,163,.55);background:rgba(0,217,163,.08);}
+  .acct-choice[aria-checked="true"] .rad{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 3px var(--panel);}
+  @media (max-width:560px){
+    .topbar-actions{margin-right:0;}
+    .acct-menu{left:0;right:auto;width:min(280px, calc(100vw - 32px));} /* the switch sits on the left here, so open to the right */
+  }
   .add-trade-btn[hidden]{display:none;} /* only on the Dashboard */
   .topbar{min-height:36px;}             /* same height with or without it, so pages don't jump */
   .add-trade-btn svg{width:15px;height:15px;flex-shrink:0;}
@@ -1235,10 +1284,27 @@
       <a class="btn btn-ghost" href="/admin#/settings" style="text-decoration:none;">Turn it off</a>
     </div>
     <div class="topbar">
-      <div>
+      <div class="topbar-title">
         <h1 id="pageTitle">Dashboard</h1>
+        <span class="live-chip" id="liveChip" hidden><span class="live-dot"></span><span id="liveChipName">Live</span></span>
       </div>
-      <button class="btn btn-gold add-trade-btn" id="addTradeTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add trade</button>
+      <div class="topbar-actions">
+        <!-- which account the Dashboard, Trade Analytics and the Trade Journal show: Default or Live -->
+        <div class="acct-switch" id="acctSwitch" hidden>
+          <button type="button" class="acct-btn" id="acctBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="acctMenu">
+            <span id="acctBtnIcon" class="acct-btn-icon" aria-hidden="true"></span><span id="acctBtnName">Default</span>
+            <svg class="acct-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="acct-menu" id="acctMenu" role="menu" aria-label="Show trades from" hidden>
+            <div class="acct-menu-lbl">Show trades from</div>
+            <button type="button" class="acct-opt" role="menuitemradio" data-acct="default" aria-checked="true"><span class="acct-tick"></span><b>Default</b><span class="acct-count" id="acctCountDefault"></span><small>Your prop / evaluation trades</small></button>
+            <button type="button" class="acct-opt" role="menuitemradio" data-acct="live" aria-checked="false"><span class="acct-tick"></span><b><span class="live-dot"></span><span id="acctOptLiveName">Live</span></b><span class="acct-count" id="acctCountLive"></span><small>Your live account</small></button>
+            <hr>
+            <button type="button" class="acct-rename" role="menuitem" id="acctRename">Rename the live account…</button>
+          </div>
+        </div>
+        <button class="btn btn-gold add-trade-btn" id="addTradeTabBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add trade</button>
+      </div>
     </div>
 
     <!-- OVERVIEW VIEW -->
@@ -1296,6 +1362,7 @@
             <div class="select-bar" id="tradeSelectBar" hidden>
               <span class="select-count" id="tradeSelectCount" aria-live="polite"></span>
               <button type="button" class="btn btn-ghost btn-sm" id="tradeSelectClear">Clear</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="tradeSelectMove" hidden>Move to Live</button>
               <button type="button" class="btn btn-danger btn-sm" id="tradeSelectDelete">Delete selected</button>
             </div>
             <span class="tag" id="tradeHistoryCount" style="background:var(--panel-2);color:var(--ink-soft);">0 records</span>
@@ -1326,6 +1393,13 @@
         <div class="import-result" id="pgImportResult" role="status" hidden></div>
         <div class="pg-panel" id="pgPanel">
         <form id="pageTradeForm">
+          <div class="field acct-row" id="pgAcctRow" hidden>
+            <label id="pgAcctLabel">Account</label>
+            <div class="dir-toggle" id="pgAcct" role="radiogroup" aria-labelledby="pgAcctLabel">
+              <button type="button" role="radio" data-acct="default" aria-checked="true" class="active-acct-default">Default</button>
+              <button type="button" role="radio" data-acct="live" aria-checked="false"><span id="pgAcctLiveName">Live</span></button>
+            </div>
+          </div>
           <div class="form-grid">
             <div class="field"><label>Date</label><input type="date" id="pg-date" required></div>
             <div class="field">
@@ -2212,6 +2286,13 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rvTitle" style="max-width:520px;">
     <h2 id="rvTitle">Review trade</h2>
     <p class="cap" id="rvSub"></p>
+    <div class="field acct-row" id="rvAcctRow" hidden>
+      <label id="rvAcctLabel">Account</label>
+      <div class="dir-toggle" id="rvAcct" role="radiogroup" aria-labelledby="rvAcctLabel">
+        <button type="button" role="radio" data-acct="default" aria-checked="true" class="active-acct-default">Default</button>
+        <button type="button" role="radio" data-acct="live" aria-checked="false"><span id="rvAcctLiveName">Live</span></button>
+      </div>
+    </div>
     <div class="field">
       <label id="rvGradeLabel">Grade: how well you followed your plan</label>
       <div class="grade-pick" id="rvGrade" role="radiogroup" aria-labelledby="rvGradeLabel"></div>
@@ -2223,6 +2304,22 @@
     <div class="modal-actions">
       <button type="button" class="btn btn-ghost" id="rvCancel">Cancel</button>
       <button type="button" class="btn btn-primary" id="rvSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Importing a file once the live account is in use: which account its trades go into -->
+<div class="overlay" id="importAcctOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="iaTitle" style="max-width:440px;">
+    <h2 id="iaTitle">Which account is this file for?</h2>
+    <p class="cap" id="iaFile"></p>
+    <div id="iaChoices" role="radiogroup" aria-labelledby="iaTitle">
+      <button type="button" class="acct-choice" role="radio" data-acct="default" aria-checked="true"><span class="rad"></span><span><b>Default</b><small>Your prop / evaluation trades</small></span></button>
+      <button type="button" class="acct-choice" role="radio" data-acct="live" aria-checked="false"><span class="rad"></span><span><b id="iaLiveName">Live</b><small>Your live account</small></span></button>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="iaCancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="iaImport">Import</button>
     </div>
   </div>
 </div>
@@ -2512,6 +2609,7 @@
         avatar: parsed.avatar || null,
         calendarPrefs: Object.assign({}, DEFAULT_CALENDAR_PREFS, parsed.calendarPrefs || {}),
       };
+      if(typeof parsed.liveName === 'string' && parsed.liveName.trim()) profileSettings.liveName = clip(parsed.liveName, 24); // the live account's name (account switch)
       delete profileSettings.calendarPrefs.showEconEvents; // old "Show economic events" switch; the Economic Calendar is always shown now
     }catch(e){
       profileSettings = { avatar:null, calendarPrefs: Object.assign({}, DEFAULT_CALENDAR_PREFS) };
@@ -3293,7 +3391,7 @@
   // the day's date, trade count and headline numbers
   function renderJournalHeader(){
     const date = jCurrentDate;
-    const dayTrades = trades.filter(t => t.date === date);
+    const dayTrades = viewTrades().filter(t => t.date === date);
     $('jDateTitle').textContent = parseISO(date).toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric', year:'numeric'});
     const has = dayTrades.length > 0;
     const pnls = dayTrades.map(t=>pnlOf(t).pnl);
@@ -5437,6 +5535,8 @@
     $('rvSub').textContent = `${t.symbol} ${t.direction} · ${day} · ${fmtMoney(pnlOf(t).pnl)}`;
     renderGradePick($('rvGrade'), rvState.grade);
     renderMistakePick($('rvMistakes'), rvState.mistakes);
+    $('rvAcctRow').hidden = !liveInUse();
+    setAcctSeg($('rvAcct'), isLive(t) ? 'live' : 'default');
     $('reviewOverlay').classList.add('open');
   }
   const closeReview = () => $('reviewOverlay').classList.remove('open');
@@ -5448,6 +5548,7 @@
     if(t){
       if(rvState.grade) t.grade = rvState.grade; else delete t.grade;
       if(rvState.mistakes.size) t.mistakes = TRADE_MISTAKES.filter(m => rvState.mistakes.has(m)); else delete t.mistakes;
+      if(!$('rvAcctRow').hidden) setLive(t, acctSegValue($('rvAcct')) === 'live'); // moving it takes it off this account's screen
       await saveTrades();
       renderAll();
     }
@@ -6008,14 +6109,14 @@
     let list, label;
     if(scope === 'today'){
       const today = localISO(now); // the viewer's own date, not UTC
-      list = trades.filter(t=>t.date===today);
+      list = viewTrades().filter(t=>t.date===today);
       label = "Today's P&L";
     } else if(scope === 'week'){
       const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay()); // Sunday, midnight
-      list = trades.filter(t=> new Date(t.date+'T00:00:00') >= start);
+      list = viewTrades().filter(t=> new Date(t.date+'T00:00:00') >= start);
       label = "This Week's P&L";
     } else { // this month
-      list = trades.filter(t=>{
+      list = viewTrades().filter(t=>{
         const d = new Date(t.date+'T00:00:00');
         return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth();
       });
@@ -6221,7 +6322,7 @@
   /* ---------- pop-up windows: keyboard and screen-reader friendly ----------
      When one opens, focus moves into it and Tab stays inside; Esc closes it (same as its Cancel/Close
      button); when it closes, focus goes back to whatever opened it. */
-  const DIALOGS = { expenseOverlay:'expCancelBtn', payoutOverlay:'payCancelBtn', deleteAccountOverlay:'stDeleteCancelBtn', shareOverlay:'shareCloseBtn', spThread:'spCloseBtn', reviewOverlay:'rvCancel' };
+  const DIALOGS = { expenseOverlay:'expCancelBtn', payoutOverlay:'payCancelBtn', deleteAccountOverlay:'stDeleteCancelBtn', shareOverlay:'shareCloseBtn', spThread:'spCloseBtn', reviewOverlay:'rvCancel', importAcctOverlay:'iaCancel' };
   const FOCUSABLE = 'button:not([disabled]), [href], input:not([type=hidden]):not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   const dialogOpener = new Map();
   const visibleIn = (root) => [...root.querySelectorAll(FOCUSABLE)].filter(el => el.offsetParent !== null);
@@ -6279,6 +6380,8 @@
     if(v === 'overview' && typeof fitCalendarSoon === 'function') fitCalendarSoon();
     $('pageTitle').textContent = pageMeta[v].title;
     $('addTradeTabBtn').hidden = v !== 'overview';
+    closeAcctMenu(false);
+    renderAcctSwitch(); // the account switch shows on the Dashboard, Trade Analytics and the Trade Journal
     // remember the page in the address (e.g. /#payouts) so a refresh comes back to it, and on this device so
     // signing in again after closing the site does too (afterSignInUrl in shared-auth.js)
     try{ history.replaceState(null, '', v === 'overview' ? location.pathname + location.search : '#' + v); }catch(e){}
@@ -6668,6 +6771,8 @@
     $('pg-fees').value = 0;
     resetPgReview();
     $('pgImportResult').hidden = true;
+    $('pgAcctRow').hidden = !liveInUse();
+    setAcctSeg($('pgAcct'), viewAccount); // starts on the account you were looking at
     setPgDirection('long');
     renderPgSwatches('');
     renderPgDayHint();
@@ -6684,9 +6789,40 @@
   $('pgImportBtn').onclick = () => $('pgImportFile').click();
   $('pgImportFile').addEventListener('change', (e)=>{
     const file = e.target.files[0];
-    if(file) importCSV(file);
     e.target.value = '';
+    if(!file) return;
+    if(liveInUse()) askImportAccount(file); else importCSV(file, false);
   });
+  // once the live account is in use, an import first asks which account the file is for
+  let iaPending = null;
+  const setIaChoice = (a) => document.querySelectorAll('#iaChoices .acct-choice').forEach(b => {
+    const on = b.dataset.acct === a;
+    b.setAttribute('aria-checked', String(on));
+    b.tabIndex = on ? 0 : -1;
+  });
+  function askImportAccount(file){
+    iaPending = file;
+    $('iaFile').textContent = file.name;
+    setIaChoice(viewAccount);
+    $('importAcctOverlay').classList.add('open');
+  }
+  const closeImportAccount = () => { $('importAcctOverlay').classList.remove('open'); iaPending = null; };
+  $('iaChoices').addEventListener('click', (e)=>{ const b = e.target.closest('.acct-choice'); if(b) setIaChoice(b.dataset.acct); });
+  $('iaChoices').addEventListener('keydown', (e)=>{
+    if(!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const cur = $('iaChoices').querySelector('[aria-checked="true"]');
+    const next = cur && cur.dataset.acct === 'live' ? 'default' : 'live';
+    setIaChoice(next);
+    $('iaChoices').querySelector(`[data-acct="${next}"]`).focus();
+  });
+  $('iaCancel').onclick = closeImportAccount;
+  $('importAcctOverlay').addEventListener('click', (e)=>{ if(e.target.id === 'importAcctOverlay') closeImportAccount(); });
+  $('iaImport').onclick = () => {
+    const file = iaPending, pick = $('iaChoices').querySelector('[aria-checked="true"]');
+    closeImportAccount();
+    if(file) importCSV(file, !!pick && pick.dataset.acct === 'live');
+  };
 
   $('pageTradeForm').addEventListener('submit', async (e)=>{
     e.preventDefault();
@@ -6709,6 +6845,7 @@
     if(duration) t.duration = duration;
     if(pgReview.grade) t.grade = pgReview.grade;
     if(pgReview.mistakes.size) t.mistakes = TRADE_MISTAKES.filter(m => pgReview.mistakes.has(m));
+    if(!$('pgAcctRow').hidden && acctSegValue($('pgAcct')) === 'live') t.live = true;
     trades.push(t);
     await saveTrades();
     renderAll();
@@ -6724,10 +6861,125 @@
 
   $('addTradeTabBtn').onclick = () => switchView('addtrade');
 
-  // Overview stats and charts follow the month selected in the calendar.
+  /* ---------- which account is on screen: Default (prop / evaluation) or Live ----------
+     A trade from the live account has live: true. The Dashboard, Trade Analytics, the Trade Journal's day numbers
+     and the share card show one account at a time; the choice is remembered on this device.
+     Admins only for now: everyone else sees no switch, no account pickers, and all their trades as before. */
+  const ACCOUNT_KEY = 'clarityJournal:account';
+  const ACCOUNT_PAGES = new Set(['overview', 'analytics', 'journal']);
+  let viewAccount = 'default';
+  try{ if(localStorage.getItem(ACCOUNT_KEY) === 'live') viewAccount = 'live'; }catch(e){}
+  const acctOn = () => !!(currentProfile && currentProfile.role === 'admin');
+  const liveView = () => acctOn() && viewAccount === 'live';
+  const isLive = (t) => t.live === true;
+  const inView = (t) => !acctOn() || (viewAccount === 'live' ? isLive(t) : !isLive(t));
+  const viewTrades = () => trades.filter(inView);
+  const liveName = () => (profileSettings && typeof profileSettings.liveName === 'string' && profileSettings.liveName) || 'Live';
+  // the account pickers (import, Log a trade, Review) only show up once you've started using the live account
+  const liveInUse = () => acctOn() && (viewAccount === 'live' || trades.some(isLive));
+  const ACCT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>';
+  const setLive = (t, on) => { if(on) t.live = true; else delete t.live; };
+  // a Default / Live pair of buttons (Log a trade, the Review pop-up)
+  function setAcctSeg(el, acct){
+    el.querySelectorAll('button[data-acct]').forEach(b => {
+      const on = b.dataset.acct === acct;
+      b.setAttribute('aria-checked', String(on));
+      b.classList.toggle('active-acct-default', on && acct === 'default');
+      b.classList.toggle('active-acct-live', on && acct === 'live');
+    });
+  }
+  const acctSegValue = (el) => { const b = el.querySelector('button[aria-checked="true"]'); return b ? b.dataset.acct : 'default'; };
+  ['pgAcct', 'rvAcct'].forEach(id => $(id).addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-acct]');
+    if(b) setAcctSeg($(id), b.dataset.acct);
+  }));
+
+  function renderAcctSwitch(){
+    const live = viewAccount === 'live', name = liveName();
+    $('acctBtn').classList.toggle('live', live);
+    $('acctBtnIcon').innerHTML = live ? '<span class="live-dot"></span>' : ACCT_ICON;
+    $('acctBtnName').textContent = live ? name : 'Default';
+    $('acctBtn').setAttribute('aria-label', `Showing ${live ? name : 'Default'} trades. Change account`);
+    const nLive = trades.filter(isLive).length, nDefault = trades.length - nLive;
+    const count = (n) => `${n} trade${n !== 1 ? 's' : ''}`;
+    $('acctCountDefault').textContent = count(nDefault);
+    $('acctCountLive').textContent = count(nLive);
+    document.querySelectorAll('#acctMenu .acct-opt').forEach(o => {
+      const on = o.dataset.acct === viewAccount;
+      o.setAttribute('aria-checked', String(on));
+      o.querySelector('.acct-tick').textContent = on ? '✓' : '';
+    });
+    ['acctOptLiveName', 'iaLiveName', 'pgAcctLiveName', 'rvAcctLiveName', 'liveChipName'].forEach(id => { $(id).textContent = name; });
+    $('acctSwitch').hidden = !acctOn() || !ACCOUNT_PAGES.has(currentView);
+    $('liveChip').hidden = !(liveView() && ACCOUNT_PAGES.has(currentView));
+    $('tradeSelectMove').hidden = !acctOn();
+    $('tradeSelectMove').textContent = live ? 'Move to Default' : `Move to ${name}`;
+  }
+  const acctMenuOpen = () => !$('acctMenu').hidden;
+  function openAcctMenu(){
+    renderAcctSwitch();
+    $('acctMenu').hidden = false;
+    $('acctBtn').setAttribute('aria-expanded', 'true');
+    const on = $('acctMenu').querySelector('.acct-opt[aria-checked="true"]');
+    (on || $('acctMenu').querySelector('.acct-opt')).focus();
+  }
+  function closeAcctMenu(focusBtn){
+    if(!acctMenuOpen()) return;
+    $('acctMenu').hidden = true;
+    $('acctBtn').setAttribute('aria-expanded', 'false');
+    if(focusBtn) $('acctBtn').focus();
+  }
+  function setViewAccount(a){
+    viewAccount = a === 'live' ? 'live' : 'default';
+    try{ localStorage.setItem(ACCOUNT_KEY, viewAccount); }catch(e){}
+    clearTradeSelection();
+    renderAll();
+    if(currentView === 'analytics') renderAnalytics();
+  }
+  async function renameLiveAccount(){
+    const v = prompt('Name for your live account (for example "Live · AMP")', liveName());
+    if(v === null) return;
+    const name = clip(v, 24);
+    if(name && name !== 'Live') profileSettings.liveName = name; else delete profileSettings.liveName;
+    renderAcctSwitch();
+    await saveProfileSettings();
+  }
+  $('acctBtn').onclick = (e) => { e.stopPropagation(); if(!acctOn()) return; acctMenuOpen() ? closeAcctMenu(true) : openAcctMenu(); };
+  $('acctMenu').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const opt = e.target.closest('.acct-opt');
+    if(opt){ closeAcctMenu(true); if(opt.dataset.acct !== viewAccount) setViewAccount(opt.dataset.acct); return; }
+    if(e.target.closest('#acctRename')){ closeAcctMenu(true); renameLiveAccount(); }
+  });
+  $('acctMenu').addEventListener('keydown', (e) => {
+    const items = [...$('acctMenu').querySelectorAll('button')];
+    const i = items.indexOf(document.activeElement);
+    if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); closeAcctMenu(true); }
+    else if(e.key === 'ArrowDown'){ e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+    else if(e.key === 'Home'){ e.preventDefault(); items[0].focus(); }
+    else if(e.key === 'End'){ e.preventDefault(); items[items.length - 1].focus(); }
+    else if(e.key === 'Tab') closeAcctMenu(false);
+  });
+  document.addEventListener('click', (e) => { if(!e.target.closest('#acctSwitch')) closeAcctMenu(false); });
+
+  // Admins' bulk select in Trading History: move the ticked trades to the other account
+  $('tradeSelectMove').onclick = async () => {
+    const n = selectedTrades.size;
+    if(!acctOn() || !n) return;
+    const toLive = viewAccount !== 'live';
+    const picked = new Set(selectedTrades);
+    trades.forEach(t => { if(picked.has(t.id)) setLive(t, toLive); });
+    clearTradeSelection();
+    await saveTrades();
+    renderAll();
+  };
+
+  // Overview stats and charts follow the month selected in the calendar (and the account picked above it).
   function filteredTrades(){
     const year = calDate.getFullYear(), month = calDate.getMonth();
     return trades.filter(t=>{
+      if(!inView(t)) return false;
       const d = new Date(t.date+'T00:00:00');
       return d.getFullYear()===year && d.getMonth()===month;
     });
@@ -6817,8 +7069,12 @@
     const shown = new Set(list.map(t => t.id));
     [...selectedTrades].forEach(id => { if(!shown.has(id)) selectedTrades.delete(id); });
     recentIds = list.map(t => t.id);
+    // the live account before any trade is in it: say how trades get there
+    const empty = liveView() && !trades.some(isLive)
+      ? `No trades in ${esc(liveName())} yet. Import your live account's file on Add trade (it asks which account), or open a trade's Review and move it here.`
+      : `No ${liveView() ? esc(liveName()) + ' ' : ''}trades in ${monthLabel}`;
     $('recentBody').innerHTML = list.length ? list.map(t=>tradeRowHtml(t)).join('') :
-      `<tr><td colspan="10" style="text-align:center;color:var(--ink-faint);padding:26px;">No trades in ${monthLabel}</td></tr>`;
+      `<tr><td colspan="10" style="text-align:center;color:var(--ink-faint);padding:26px;">${empty}</td></tr>`;
     updateTradeSelectBar();
   }
 
@@ -6976,7 +7232,7 @@
 
   /* ---------- trade analytics ---------- */
   function renderAnalytics(){
-    const list = trades;
+    const list = viewTrades();
     const WEEKDAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
     const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
@@ -7563,7 +7819,7 @@
 
     const byDay = {};
     let monthPnl = 0;
-    trades.forEach(t=>{
+    viewTrades().forEach(t=>{
       const d = new Date(t.date+'T00:00:00');
       if(d.getFullYear()===year && d.getMonth()===month){
         const key = d.getDate();
@@ -7770,7 +8026,8 @@
     return { day, hour, ms: new Date(y, mo - 1, dd, hour, +m[2], +(m[3] || 0)).getTime() };
   }
 
-  async function importCSV(file){
+  async function importCSV(file, toLive){
+    toLive = toLive === true;
     if(file.size > 10 * 1024 * 1024){ alert('That file is too big to import (the limit is 10 MB).'); return; }
     const text = await file.text();
     const lines = text.split(/\r?\n/).filter(l=>l.trim().length);
@@ -7806,19 +8063,25 @@
 
     // Trades already in the journal, so importing a file again (or an export that overlaps an earlier one) only adds
     // what's new. Tradovate's fill ids identify a trade exactly; without them it's symbol + times + size + prices
-    // (+ the day and P&L when there are no times). Counted, so two real trades that look identical are both kept.
+    // (+ the day and P&L when there are no times). Each match is used up, so two real trades that look identical are
+    // both kept. A trade you already had that sits in the other account is moved to the account picked for this file.
     const num6 = (x) => String(Math.round(Number(x) * 1e6) / 1e6);
     const printOf = (symbol, buyTime, sellTime, qty, buyP, sellP, date, pnl) =>
       [symbol, buyTime || '', sellTime || '', num6(qty), num6(buyP), num6(sellP), (buyTime || sellTime) ? '' : date + '|' + num6(pnl)].join('|');
-    const have = { fills: new Map(), prints: new Map() };
-    const bump = (map, key, by) => map.set(key, (map.get(key) || 0) + by);
-    trades.forEach(t => {
+    const printOfTrade = (t) => {
       const short = t.direction === 'short';
-      bump(have.prints, printOf(t.symbol, t.buyTime, t.sellTime, t.qty, short ? t.exit : t.entry, short ? t.entry : t.exit, t.date, t.pnlOverride), 1);
-      if(t.fills) bump(have.fills, t.fills, 1);
+      return printOf(t.symbol, t.buyTime, t.sellTime, t.qty, short ? t.exit : t.entry, short ? t.entry : t.exit, t.date, t.pnlOverride);
+    };
+    const have = { fills: new Map(), prints: new Map() };
+    const add = (map, key, t) => { const a = map.get(key); if(a) a.push(t); else map.set(key, [t]); };
+    const take = (map, key) => { const a = map.get(key); return a && a.length ? a.shift() : null; };
+    const drop = (map, key, t) => { const a = map.get(key); const k = a ? a.indexOf(t) : -1; if(k >= 0) a.splice(k, 1); };
+    trades.forEach(t => {
+      add(have.prints, printOfTrade(t), t);
+      if(t.fills) add(have.fills, t.fills, t);
     });
 
-    let imported = 0, skipped = 0, duplicates = 0;
+    let imported = 0, skipped = 0, duplicates = 0, moved = 0;
     for(let i=1;i<lines.length;i++){
       const cols = parseCSVLine(lines[i]);
       if(cols.length < 2) continue;
@@ -7868,10 +8131,12 @@
       const buyFill = iBuyFill!==-1 ? clip(cols[iBuyFill], 40) : '', sellFill = iSellFill!==-1 ? clip(cols[iSellFill], 40) : '';
       const fills = buyFill && sellFill ? buyFill + '/' + sellFill : '';
       const print = printOf(symbol, buyTime, sellTime, qty, buyP, sellP, date, pnlOverride);
-      if((fills && have.fills.get(fills) > 0) || have.prints.get(print) > 0){
-        if(fills && have.fills.get(fills) > 0) bump(have.fills, fills, -1);
-        if(have.prints.get(print) > 0) bump(have.prints, print, -1);
+      let had = fills ? take(have.fills, fills) : null;
+      if(had) drop(have.prints, printOfTrade(had), had);
+      else { had = take(have.prints, print); if(had && had.fills) drop(have.fills, had.fills, had); }
+      if(had){
         duplicates++;
+        if(isLive(had) !== toLive){ setLive(had, toLive); moved++; }
         continue;
       }
 
@@ -7887,26 +8152,33 @@
         duration: iDuration!==-1 ? clip(cols[iDuration], 40) : '',
       };
       if(fills) t.fills = fills;
+      if(toLive) t.live = true;
       trades.push(t);
       imported++;
     }
 
     if(imported===0 && !duplicates){ alert('No valid rows were found. Make sure the file has a Symbol, a Qty/Size, and both prices.'); return; }
-    if(imported){
+    if(imported || moved){
       await saveTrades();
       renderAll();
     }
-    showImportResult(file.name, imported, duplicates, skipped);
+    showImportResult(file.name, imported, duplicates, skipped, moved, toLive);
   }
   // the result under Add a trade's buttons: what was added, and what was skipped because it was already there
-  function showImportResult(fileName, added, dupes, bad){
+  function showImportResult(fileName, added, dupes, bad, moved, toLive){
+    moved = moved || 0;
+    const acct = liveInUse() ? (toLive ? liveName() : 'Default') : ''; // only named once there's a live account
+    const kept = dupes - moved, plural = (n) => n !== 1 ? 's' : '';
     const parts = [];
-    if(dupes) parts.push(added ? `Skipped ${dupes} you already had` : `All ${dupes} trade${dupes !== 1 ? 's' : ''} in this file ${dupes !== 1 ? 'are' : 'is'} already in your journal`);
-    if(bad) parts.push(`${bad} row${bad !== 1 ? 's' : ''} couldn't be read`);
+    if(moved && (added || kept)) parts.push(`Moved ${moved} you already had to ${acct}`);
+    if(kept) parts.push(added || moved ? `Skipped ${kept} you already had` : `All ${kept} trade${plural(kept)} in this file ${kept !== 1 ? 'are' : 'is'} already in ${acct ? acct : 'your journal'}`);
+    if(bad) parts.push(`${bad} row${plural(bad)} couldn't be read`);
     parts.push(fileName);
+    const title = added ? `Imported ${added} new trade${plural(added)}${acct ? ' into ' + acct : ''}`
+      : moved ? `Moved ${moved} trade${plural(moved)} you already had to ${acct}` : 'Nothing new to import';
     const box = $('pgImportResult');
-    box.className = 'import-result' + (added ? '' : ' info');
-    box.innerHTML = `<div class="ic" aria-hidden="true">${added ? '✓' : 'i'}</div><div><b>${added ? `Imported ${added} new trade${added !== 1 ? 's' : ''}` : 'Nothing new to import'}</b>`
+    box.className = 'import-result' + (added || moved ? '' : ' info');
+    box.innerHTML = `<div class="ic" aria-hidden="true">${added || moved ? '✓' : 'i'}</div><div><b>${esc(title)}</b>`
       + `<span>${esc(parts.join(' · '))}</span></div>`;
     box.hidden = false;
   }
@@ -7914,7 +8186,7 @@
 
   function renderAll(){
     // isolate each piece so one failing chart can't keep the calendar from drawing
-    [renderStats, renderRecent, renderEquity, renderScoreRadar, renderCalendar, refreshJournalIfOpen].forEach(fn=>{
+    [renderAcctSwitch, renderStats, renderRecent, renderEquity, renderScoreRadar, renderCalendar, refreshJournalIfOpen].forEach(fn=>{
       try{ fn(); }catch(e){ console.error(fn.name+' failed', e); }
     });
   }
